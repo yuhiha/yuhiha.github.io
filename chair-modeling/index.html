@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유희하 의자 모델링 실습</title>
+<meta name="description" content="의자 모델링을 사진과 맞추는 법, 실습용 SKP와 복사해서 쓰는 보정 프롬프트">
+<meta property="og:title" content="유희하 의자 모델링 실습">
+<meta property="og:description" content="의자 모델링 실습용 SKP와 보정 프롬프트">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+/* 15편: 소개·ZIP 받기 → 보정 프롬프트 → 실습 순서 → 가이드 미리보기 → 이용 조건 */
+:root { --ink: #40362f; --muted: #8a7e74; --or: #ba4d2c; --band: #f7f3ec; --line: #ddd5c8; --paper: #ffffff; --desk: #f2efe7 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: var(--desk); color: var(--ink) }
+body { font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%;
+  padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)) }
+main { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px }
+.card { background: var(--paper); border-radius: 10px; padding: 22px 20px; box-shadow: 0 1px 6px rgba(64,54,47,.08) }
+.brand small { display: block; color: var(--or); font-weight: 700; font-size: 14px }
+h1 { margin: 4px 0 0; font-size: 27px; line-height: 1.25; font-weight: 900; letter-spacing: -.02em }
+.lead { margin: 12px 0 0; color: var(--muted) }
+.dl { display: block; margin-top: 18px; background: var(--or); color: #fff; text-decoration: none; text-align: center; font-weight: 700; font-size: 18px; border-radius: 8px; padding: 15px }
+.dl small { display: block; font-weight: 400; font-size: 13px; opacity: .9 }
+.note { margin: 14px 0 0; padding: 12px 14px; background: var(--band); border-radius: 8px; font-size: 14px }
+.note.key { background: var(--paper); border-left: 4px solid var(--or); border-radius: 0 8px 8px 0; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px }
+.note.key b { color: var(--or) }
+h2 { margin: 0 0 12px; font-size: 19px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap }
+h2 b { color: var(--or); font-size: 15px }
+h2 span { color: var(--muted); font-size: 14px; font-weight: 400 }
+main > h2 { margin: 6px 4px 0 }
+ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+ul.incl { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px }
+.page { padding: 0; overflow: hidden }
+.page img { display: block; width: 100%; height: auto }
+footer { text-align: center; color: var(--muted); font-size: 13px }
+footer a, .incl a, .note a { color: var(--or) }
+table { width: 100%; border-collapse: collapse; font-size: 14px }
+th, td { border-top: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top }
+th:first-child, td:first-child { width: 4.8em; font-weight: 700 }
+th { color: var(--muted); font-weight: 700; background: var(--band) }
+.prompt { position: relative; margin: 10px 0 0 }
+.prompt pre { margin: 0; white-space: pre-wrap; word-break: keep-all; background: var(--band); border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 14px; font-family: inherit; font-size: 14px; line-height: 1.65 }
+.copy { display: block; width: 100%; margin-top: 8px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; padding: 11px; cursor: pointer }
+.copy.done { background: var(--or) }
+ul.fix { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px }
+ul.fix span { display: block; color: var(--muted); font-size: 14px }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="brand"><small>AI, '딸깍' 하지 말자! / 02</small><h1>의자 모델링을<br>사진과 맞추는 법</h1></div>
+    <p class="lead">실습용 SKP를 열고, 사진에 맞춰 의자의 <b>형태</b>와 <b>재질 경계</b>를 보정해 보세요. 복사해서 쓰는 보정 프롬프트는 이 페이지에 있어요.</p>
+    <a class="dl" href="YUHIHA_chair_modeling_v1.zip" download="유희하_의자모델링실습_v1.zip">실습 파일 받기<small>ZIP · 9.9MB · SKP + 가이드 PDF</small></a>
+    <p class="note key"><b>PC에서 받아 주세요.</b> SKP는 SketchUp 2026 이상에서 열려요. 프롬프트는 휴대폰에서도 바로 복사할 수 있어요.</p>
+  </section>
+
+  <section class="card">
+    <h2><b>01</b>들어 있는 것</h2>
+    <ul class="incl">
+      <li><b>의자 모델링 실습용.skp</b> — 보정할 의자 모델 (SketchUp 2026)</li>
+      <li><b>의자 모델링 실습 가이드.pdf</b> — 참고 사진, 최초·최종 모델 비교, 보정 프롬프트 (A4 1쪽)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><b>02</b>복사해서 쓰는 모델링 보정 프롬프트</h2>
+    <div class="prompt"><pre id="p1">[자료와 목표]
+첨부 사진과 '의자 모델링 실습용.skp'를 기준으로
+의자의 실루엣과 재질 경계를 사진에 맞춰줘.
+
+[형태 보정]
+1. 사진과 모델의 시점·크기·위치를 맞춰 겹쳐줘.
+2. 전체 윤곽부터 맞추고 패브릭, 원목 받침, 베이스를 따로 조절해줘.
+3. 위에서 볼 때 좌판 앞쪽이 안으로 모이는 곡선을 유지해줘.
+   패브릭과 원목의 접합면이 서로 관통하는 부분은 정리해줘.
+
+[일치율을 기준으로 다시 보정하기]
+4. 전체 윤곽 IoU(%) = 겹친 픽셀 수 ÷ 합집합 픽셀 수 × 100.
+5. 정면·측면·후면 중 95% 미만이면 차이가 큰 구간을 표시해줘.
+   그 구간만 고치고 같은 카메라로 다시 투영해 일치율을 비교해줘.
+6. 전체 윤곽과 부위별 일치율을 따로 적고, 메시를 정리해 SKP로 저장해줘.</pre><button class="copy" data-t="p1">프롬프트 복사</button></div>
+    <p class="note">실습 예시: 측면 전체 94.23% → 최종 97.67% (같은 카메라). 실습 사례의 전체 윤곽 IoU는 정면 95.35% · 측면 97.67% · 후면 95.14%예요.</p>
+  </section>
+
+  <section class="card">
+    <h2><b>03</b>실습 순서</h2>
+    <ol class="steps">
+      <li>참고할 의자 사진을 준비하고, <b>의자 모델링 실습용.skp</b>를 열어요.</li>
+      <li>위 프롬프트를 복사해 사진·SKP와 함께 AI에 넣어요.</li>
+      <li>정면·측면·후면 일치율을 확인하고, 95% 미만인 방향만 다시 보정해요.</li>
+      <li>같은 측면에서 좌판 기울기와 원목 받침선을 처음 모델과 비교해 보세요.</li>
+    </ol>
+  </section>
+
+  <h2>가이드 미리보기</h2>
+  <section class="card page"><img src="img/guide.jpg" alt="의자 모델링 실습 가이드" loading="lazy" width="1600" height="2263"></section>
+
+  <section class="card">
+    <h2><b>00</b>이용 조건</h2>
+    <ul class="incl">
+      <li>개인 공부와 실무에 자유롭게 쓰실 수 있어요.</li>
+      <li>파일을 다른 곳에 올리거나 <b>재배포·판매할 수 없어요.</b></li>
+      <li>강의·교육 자료로 쓰시려면 먼저 <a href="mailto:yuhiha4733@gmail.com">yuhiha4733@gmail.com</a>으로 연락 주세요.</li>
+    </ul>
+    <p class="note">주변에 알려 주고 싶으시면 파일 대신 인스타 게시물을 공유해 주세요 🙏</p>
+  </section>
+
+  <footer>© 2026 공간 유희하 · <a href="https://www.instagram.com/yuhiha_designers/">@yuhiha_designers</a></footer>
+</main>
+<script>
+document.querySelectorAll('.copy').forEach(b => b.addEventListener('click', async () => {
+  const t = document.getElementById(b.dataset.t).innerText, label = b.textContent;
+  try { await navigator.clipboard.writeText(t) } catch (e) {
+    const r = document.createRange(); r.selectNodeContents(document.getElementById(b.dataset.t));
+    const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); s.removeAllRanges();
+  }
+  b.textContent = '복사했어요'; b.classList.add('done');
+  setTimeout(() => { b.textContent = label; b.classList.remove('done') }, 1600);
+}));
+</script>
+</body>
+</html>
