@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유희하 유리 스튜디오</title>
+<meta name="description" content="유리 12종이 들어 있는 유리 스튜디오 SKP와 Enscape 재질 설정 가이드">
+<meta property="og:title" content="유희하 유리 스튜디오">
+<meta property="og:description" content="유리 12종 SKP + Enscape 재질 설정 가이드">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
+<style>
+/* 18편: 소개·ZIP 받기 → 들어 있는 것 → 쓰는 순서 → 12종 설정표 → 이용 조건 */
+:root { --ink: #40362f; --muted: #8a7e74; --or: #ba4d2c; --band: #f7f3ec; --line: #ddd5c8; --paper: #ffffff; --desk: #f2efe7 }
+* { box-sizing: border-box }
+html, body { margin: 0; background: var(--desk); color: var(--ink) }
+body { font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 16px; line-height: 1.6; -webkit-text-size-adjust: 100%;
+  padding: 24px max(16px, env(safe-area-inset-right, 0px)) 48px max(16px, env(safe-area-inset-left, 0px)) }
+main { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px }
+.card { background: var(--paper); border-radius: 10px; padding: 22px 20px; box-shadow: 0 1px 6px rgba(64,54,47,.08) }
+.brand small { display: block; color: var(--or); font-weight: 700; font-size: 14px }
+h1 { margin: 4px 0 0; font-size: 27px; line-height: 1.25; font-weight: 900; letter-spacing: -.02em }
+.lead { margin: 12px 0 0; color: var(--muted) }
+.dl { display: block; margin-top: 18px; background: var(--or); color: #fff; text-decoration: none; text-align: center; font-weight: 700; font-size: 18px; border-radius: 8px; padding: 15px }
+.dl small { display: block; font-weight: 400; font-size: 13px; opacity: .9 }
+.note { margin: 14px 0 0; padding: 12px 14px; background: var(--band); border-radius: 8px; font-size: 14px }
+.note.key { background: var(--paper); border-left: 4px solid var(--or); border-radius: 0 8px 8px 0; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px }
+.note.key b { color: var(--or) }
+h2 { margin: 0 0 12px; font-size: 19px; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap }
+h2 b { color: var(--or); font-size: 15px }
+h2 span { color: var(--muted); font-size: 14px; font-weight: 400 }
+main > h2 { margin: 6px 4px 0 }
+ol.steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px }
+ul.incl { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px }
+.page { padding: 0; overflow: hidden }
+.page img { display: block; width: 100%; height: auto }
+footer { text-align: center; color: var(--muted); font-size: 13px }
+footer a, .incl a, .note a { color: var(--or) }
+table { width: 100%; border-collapse: collapse; font-size: 14px }
+th, td { border-top: 1px solid var(--line); padding: 8px 6px; text-align: left; vertical-align: top }
+th:first-child, td:first-child { width: 4.8em; font-weight: 700 }
+th { color: var(--muted); font-weight: 700; background: var(--band) }
+.prompt { position: relative; margin: 10px 0 0 }
+.prompt pre { margin: 0; white-space: pre-wrap; word-break: keep-all; background: var(--band); border: 1px solid var(--line); border-radius: 8px; padding: 14px 14px 14px; font-family: inherit; font-size: 14px; line-height: 1.65 }
+.copy { display: block; width: 100%; margin-top: 8px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font: inherit; font-weight: 700; padding: 11px; cursor: pointer }
+.copy.done { background: var(--or) }
+ul.fix { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px }
+ul.fix span { display: block; color: var(--muted); font-size: 14px }
+.glass { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; grid-auto-flow: dense }
+.glass details[open] { grid-column: 1 / -1 }
+.glass details[open] img { width: 50%; margin: 0 auto }
+.glass summary { cursor: pointer; list-style: none }
+.glass summary::-webkit-details-marker { display: none }
+.glass summary:focus-visible { outline: 3px solid var(--or); outline-offset: 3px }
+.glass img { display: block; width: 100%; height: auto; border-radius: 6px }
+.glass summary span { display: flex; gap: 6px; padding: 8px 2px 0; font-weight: 700; font-size: 15px }
+.glass summary span::after { content: "+"; margin-left: auto; color: var(--or) }
+.glass details[open] summary span::after { content: "닫기"; font-size: 13px }
+.glass summary b { color: var(--or) }
+.glass table { margin-top: 8px }
+.glass td { overflow-wrap: anywhere }
+.glass td:first-child { width: 55%; font-weight: 400; color: var(--muted) }
+.glass td:last-child { text-align: right; font-weight: 700 }
+</style>
+</head>
+<body>
+<main>
+  <section class="card">
+    <div class="brand"><small>유희하 스튜디오 시리즈 / 01</small><h1>유리 스튜디오 SKP<br>+ 설정 가이드</h1></div>
+    <p class="lead">투명유리부터 브론즈 사틴까지, <b>유리 12종</b>의 스케치업 파일과 Enscape 재질 설정값이에요.</p>
+    <a class="dl" href="YUHIHA_glass_studio_v1.zip" download="유희하_유리스튜디오_v1.zip">유리 스튜디오 받기<small>ZIP · 71MB · SKP + 설정 가이드</small></a>
+    <p class="note key"><b>PC에서 받아 주세요.</b> SKP는 SketchUp 2026 이상에서 열려요. 설정값은 아래에서 휴대폰으로도 바로 볼 수 있어요.</p>
+  </section>
+
+  <section class="card">
+    <h2><b>01</b>들어 있는 것</h2>
+    <ul class="incl">
+      <li><b>YUHIHA_Glass_Studio.skp</b> — 유리 스튜디오 모델 (SketchUp 2026)</li>
+      <li><b>YUHIHA_Glass_Guide.html</b> — 유리 12종 Enscape 설정 가이드 (더블클릭하면 브라우저에서 열려요)</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><b>02</b>쓰는 순서</h2>
+    <ol class="steps">
+      <li>ZIP 압축을 풀고 <b>YUHIHA_Glass_Studio.skp</b>를 열어요.</li>
+      <li>Enscape 재질 편집기(Material Editor)에서 쓰고 싶은 유리를 골라요.</li>
+      <li>내 파일의 유리에는 아래 설정표 값을 그대로 입력해요.</li>
+      <li>모루·플루트·미스트·린넨처럼 맵이 필요한 유리는 가이드에서 <b>맵을 저장</b>해 설정표에 적힌 자리에 넣어요.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><b>03</b>유리 12종 설정표 <span>사진을 누르면 값이 열려요</span></h2>
+    <div class="glass">
+<details><summary><img src="img/g01.jpg" alt="투명유리 렌더링" loading="lazy" width="562" height="1000"><span><b>01</b> 투명유리</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Reflections → Roughness</td><td>20%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>50%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>15%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>#FDFFFE</td></tr></table></details>
+<details><summary><img src="img/g02.jpg" alt="백유리 렌더링" loading="lazy" width="562" height="1000"><span><b>02</b> 백유리</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Reflections → Roughness</td><td>10%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>50%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>OFF</td></tr><tr><td>Transparency → Opacity</td><td>15%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>White</td></tr></table></details>
+<details><summary><img src="img/g03.jpg" alt="브론즈유리 렌더링" loading="lazy" width="562" height="1000"><span><b>03</b> 브론즈유리</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Reflections → Roughness</td><td>35%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>50%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>15%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>#EAE2D9</td></tr></table></details>
+<details><summary><img src="img/g04.jpg" alt="모루유리 렌더링" loading="lazy" width="562" height="1000"><span><b>04</b> 모루유리</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>#FEFEFE</td></tr><tr><td>Height Map → Type</td><td>Bump map</td></tr><tr><td>Height Map → Texture</td><td>Moru_Glass_Bump.png</td></tr><tr><td>Texture Editor → Brightness</td><td>100%</td></tr><tr><td>Texture Editor → Use Albedo Texture Values</td><td>OFF</td></tr><tr><td>Texture Editor → Width / Height</td><td>1.000 m / 1.000 m</td></tr><tr><td>Texture Editor → Rotation</td><td>0°</td></tr><tr><td>Height Map → Amount</td><td>3</td></tr><tr><td>Reflections → Roughness</td><td>55%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>50%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>15%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>White</td></tr><tr><td>Height Map · Bump map</td><td>Moru_Glass_Bump.png</td></tr></table></details>
+<details><summary><img src="img/g05.jpg" alt="백유리 아시스 렌더링" loading="lazy" width="562" height="1000"><span><b>05</b> 백유리 아시스</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Height Map → Type</td><td>Bump map</td></tr><tr><td>Height Map → Texture</td><td>Moru_Glass_Bump.png</td></tr><tr><td>Texture Editor → Brightness</td><td>100%</td></tr><tr><td>Texture Editor → Use Albedo Texture Values</td><td>OFF</td></tr><tr><td>Texture Editor → Width / Height</td><td>0.750 m / 0.750 m</td></tr><tr><td>Texture Editor → Rotation</td><td>0°</td></tr><tr><td>Height Map → Amount</td><td>3</td></tr><tr><td>Reflections → Roughness</td><td>55%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>50%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>15%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>White</td></tr><tr><td>Height Map · Bump map</td><td>Moru_Glass_Bump.png</td></tr></table></details>
+<details><summary><img src="img/g06.jpg" alt="플루트유리 렌더링" loading="lazy" width="562" height="1000"><span><b>06</b> 플루트유리</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>#FEFEFE</td></tr><tr><td>Height Map → Type</td><td>Bump map</td></tr><tr><td>Height Map → Texture</td><td>Moru_Glass_Bump.png</td></tr><tr><td>Texture Editor → Brightness</td><td>100%</td></tr><tr><td>Texture Editor → Use Albedo Texture Values</td><td>OFF</td></tr><tr><td>Texture Editor → Width / Height</td><td>0.500 m / 0.500 m</td></tr><tr><td>Texture Editor → Rotation</td><td>0°</td></tr><tr><td>Height Map → Amount</td><td>3</td></tr><tr><td>Reflections → Roughness</td><td>55%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>50%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>15%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>White</td></tr><tr><td>Height Map · Bump map</td><td>Moru_Glass_Bump.png</td></tr></table></details>
+<details><summary><img src="img/g07.jpg" alt="린넨 화이트 렌더링" loading="lazy" width="562" height="1000"><span><b>07</b> 린넨 화이트</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Transparency → Type</td><td>Cutout</td></tr><tr><td>Transparency → Texture</td><td>FabricSheer016_TRANSLUCENCY_1K_METALNESS.png</td></tr><tr><td>Transparency → Brightness</td><td>95%</td></tr><tr><td>Transparency → Inverted</td><td>OFF</td></tr><tr><td>Transparency → Width / Height</td><td>4.000 m × 4.000 m</td></tr><tr><td>Transparency → Rotation</td><td>0°</td></tr><tr><td>Translucency</td><td>FabricSheer016_TRANSLUCENCY_1K_METALNESS.png</td></tr></table></details>
+<details><summary><img src="img/g08.jpg" alt="린넨 베이지 렌더링" loading="lazy" width="562" height="1000"><span><b>08</b> 린넨 베이지</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>#C8BCA8</td></tr><tr><td>Transparency → Type</td><td>Cutout</td></tr><tr><td>Transparency → Texture</td><td>FabricSheer016_TRANSLUCENCY_1K_METALNESS.png</td></tr><tr><td>Transparency → Brightness</td><td>95%</td></tr><tr><td>Transparency → Inverted</td><td>OFF</td></tr><tr><td>Transparency → Width / Height</td><td>4.000 m × 4.000 m</td></tr><tr><td>Transparency → Rotation</td><td>0°</td></tr><tr><td>Translucency</td><td>FabricSheer016_TRANSLUCENCY_1K_METALNESS.png</td></tr></table></details>
+<details><summary><img src="img/g09.jpg" alt="미스트유리 렌더링" loading="lazy" width="562" height="1000"><span><b>09</b> 미스트유리</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Height Map → Type</td><td>Bump map</td></tr><tr><td>Height Map → Texture</td><td>Mist_Glass_Bump_Thin.png</td></tr><tr><td>Texture Editor → Brightness</td><td>100%</td></tr><tr><td>Texture Editor → Inverted</td><td>OFF</td></tr><tr><td>Texture Editor → Use Albedo Texture Values</td><td>OFF</td></tr><tr><td>Texture Editor → Width / Height</td><td>2.000 m / 2.000 m</td></tr><tr><td>Texture Editor → Rotation</td><td>0°</td></tr><tr><td>Height Map → Amount</td><td>1.5</td></tr><tr><td>Reflections → Roughness</td><td>20%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>50%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>OFF</td></tr><tr><td>Transparency → Opacity</td><td>5%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>#E9EEED</td></tr><tr><td>Height Map · Bump map</td><td>Mist_Glass_Bump_Thin.png</td></tr></table></details>
+<details><summary><img src="img/g10.jpg" alt="투명사틴 렌더링" loading="lazy" width="562" height="1000"><span><b>10</b> 투명사틴</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Reflections → Roughness</td><td>85%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>20%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>20%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>#F8FBFE</td></tr></table></details>
+<details><summary><img src="img/g11.jpg" alt="백유리 사틴 렌더링" loading="lazy" width="562" height="1000"><span><b>11</b> 백유리 사틴</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Reflections → Roughness</td><td>85%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>20%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>20%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>White</td></tr></table></details>
+<details><summary><img src="img/g12.jpg" alt="브론즈 사틴 렌더링" loading="lazy" width="562" height="1000"><span><b>12</b> 브론즈 사틴</span></summary><table><tr><td>재질 → Type</td><td>Generic</td></tr><tr><td>Albedo → Color</td><td>White</td></tr><tr><td>Reflections → Roughness</td><td>85%</td></tr><tr><td>Reflections → Metallic</td><td>0%</td></tr><tr><td>Reflections → Specular</td><td>20%</td></tr><tr><td>Transparency → Type</td><td>Transmittance</td></tr><tr><td>Transparency → Frosted Glass</td><td>ON</td></tr><tr><td>Transparency → Opacity</td><td>20%</td></tr><tr><td>Transparency → Refractive Index</td><td>1.52</td></tr><tr><td>Transparency → Tint Color</td><td>#EAE2D9</td></tr></table></details>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><b>00</b>이용 조건</h2>
+    <ul class="incl">
+      <li>개인 공부와 실무에 자유롭게 쓰실 수 있어요.</li>
+      <li>파일을 다른 곳에 올리거나 <b>재배포·판매할 수 없어요.</b></li>
+      <li>강의·교육 자료로 쓰시려면 먼저 <a href="mailto:yuhiha4733@gmail.com">yuhiha4733@gmail.com</a>으로 연락 주세요.</li>
+    </ul>
+    <p class="note">주변에 알려 주고 싶으시면 파일 대신 인스타 게시물을 공유해 주세요 🙏</p>
+  </section>
+
+  <footer>© 2026 공간 유희하 · <a href="https://www.instagram.com/yuhiha_designers/">@yuhiha_designers</a></footer>
+</main>
+</body>
+</html>
